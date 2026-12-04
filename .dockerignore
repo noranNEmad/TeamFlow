@@ -1,0 +1,41 @@
+# Git & CI
+.git
+.gitignore
+.github
+
+# Node / Frontend build artifacts
+**/node_modules
+**/dist
+client/.vite
+client/tsconfig.tsbuildinfo
+*.log
+npm-debug.log*
+
+# .NET build artifacts
+**/bin
+**/obj
+**/out
+**/TestResults
+*.user
+*.suo
+*.cache
+
+# IDE & OS files
+.vs
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Environment & local secrets
+.env
+.env.*
+
+# Documentation & deployment configs not needed in build context
+docs/
+README.md
+*.md
+docker-compose*.yml
+Dockerfile*
+render.yaml
+tests/
