@@ -137,7 +137,7 @@
 - **Testing:** xUnit, EF Core InMemory, Fluent Assertions (19 Automated Unit Tests)
 - **Observability:** Serilog, Seq (Realtime Centralized Logs), OpenTelemetry Tracing
 - **AI & GenAI:** Google Gemini API Integration, Heuristic Engineering Reasoning
-- **DevOps & Containers:** Docker, Docker Compose, Multi-stage Dockerfiles, GitHub Actions CI/CD
+- **DevOps & Containers:** Docker (Multi-Stage, Chiseled Non-Root, `.dockerignore`), Docker Compose, GitHub Actions CI/CD, CodeQL SAST (C# & TypeScript), Aqua Security Trivy, Gitleaks Secret Scanning
 
 ---
 
