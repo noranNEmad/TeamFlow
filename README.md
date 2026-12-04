@@ -81,7 +81,8 @@
 ## ✨ Key Features & Engineering Highlights
 
 ### 🏢 1. Multi-Tenancy & Row-Level Isolation
-- **Shared Database with Row-Level Isolation**: Complete tenant data isolation using EF Core **Global Query Filters** bound to `ITenantScoped`.
+- **Defense-in-Depth PostgreSQL RLS**: Database-engine **Row-Level Security (`ENABLE` + `FORCE ROW LEVEL SECURITY`)** enforced across all 10 tables via session parameters (`app.current_tenant_id`, `app.current_user_id`, `app.bypass_rls`) injected and reset per pooled connection by `TenantRlsConnectionInterceptor`.
+- **EF Core Global Query Filters**: Application-layer tenant data isolation bound to `ITenantScoped` alongside least-privilege `teamflow_app` (`NOSUPERUSER NOBYPASSRLS`) role provisioning.
 - **Automatic Tenant Assignment**: Tenant context is resolved from verified JWT claims (`ICurrentUserService`) and assigned during `SaveChangesAsync`.
 - **Composite Unique Constraints**: Tenant-scoped uniqueness (e.g. `(OrganizationId, Key)` for project keys).
 
@@ -133,7 +134,7 @@
 - **Message Broker:** RabbitMQ 3 (Topic Exchanges & AMQP 0-9-1)
 - **API Gateway:** YARP (Yet Another Reverse Proxy)
 - **Frontend:** React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Axios
-- **Testing:** xUnit, EF Core InMemory, Fluent Assertions (13 Automated Unit Tests)
+- **Testing:** xUnit, EF Core InMemory, Fluent Assertions (19 Automated Unit Tests)
 - **Observability:** Serilog, Seq (Realtime Centralized Logs), OpenTelemetry Tracing
 - **AI & GenAI:** Google Gemini API Integration, Heuristic Engineering Reasoning
 - **DevOps & Containers:** Docker, Docker Compose, Multi-stage Dockerfiles, GitHub Actions CI/CD
